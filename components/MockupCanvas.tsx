@@ -13,14 +13,16 @@ import {
 interface MockupCanvasProps {
   layout: MockupLayout | null;
   isLoading: boolean;
+  uploadedScreenshot?: string | null;
 }
 
 const CANVAS_WIDTH = 1290;
 const CANVAS_HEIGHT = 2796;
 
-export default function MockupCanvas({ layout, isLoading }: MockupCanvasProps) {
+export default function MockupCanvas({ layout, isLoading, uploadedScreenshot }: MockupCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [iphoneImage, setIphoneImage] = useState<HTMLImageElement | null>(null);
+  const [screenshotImage, setScreenshotImage] = useState<HTMLImageElement | null>(null);
 
   // Load iPhone frame image
   useEffect(() => {
@@ -29,6 +31,18 @@ export default function MockupCanvas({ layout, isLoading }: MockupCanvasProps) {
     img.src = '/iphone-frame.png';
     img.crossOrigin = 'anonymous';
   }, []);
+
+  // Load uploaded screenshot
+  useEffect(() => {
+    if (uploadedScreenshot) {
+      const img = new Image();
+      img.onload = () => setScreenshotImage(img);
+      img.src = uploadedScreenshot;
+      img.crossOrigin = 'anonymous';
+    } else {
+      setScreenshotImage(null);
+    }
+  }, [uploadedScreenshot]);
 
   const drawAdvancedBackground = (ctx: CanvasRenderingContext2D, background: AdvancedBackground) => {
     ctx.save();
@@ -157,6 +171,54 @@ export default function MockupCanvas({ layout, isLoading }: MockupCanvasProps) {
     ctx.translate(iphone.x, iphone.y);
     ctx.rotate((iphone.rotation * Math.PI) / 180);
     ctx.scale(iphone.scale, iphone.scale);
+    
+    // Draw screenshot first (behind the iPhone frame)
+    if (screenshotImage) {
+      const iphoneWidth = iphoneImage.width;
+      const iphoneHeight = iphoneImage.height;
+      
+      // Calculate screen area within iPhone frame
+      // These values are calculated as percentages of the iPhone frame dimensions
+      // iPhone 14/15 Pro has approximately 6.1" screen with proper bezels
+      const screenInsetTop = iphoneHeight * 0.08; // ~8% for notch/Dynamic Island area
+      const screenInsetSides = iphoneWidth * 0.03; // ~3% for side bezels
+      const screenInsetBottom = iphoneHeight * 0.04; // ~4% for bottom bezel
+      
+      const screenX = -iphoneWidth / 2 + screenInsetSides;
+      const screenY = -iphoneHeight / 2 + screenInsetTop;
+      const screenWidth = iphoneWidth - (screenInsetSides * 2);
+      const screenHeight = iphoneHeight - screenInsetTop - screenInsetBottom;
+      
+      // Create clipping path for screen area
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(screenX, screenY, screenWidth, screenHeight);
+      ctx.clip();
+      
+      // Calculate aspect ratio preserving scaling
+      const screenshotAspect = screenshotImage.width / screenshotImage.height;
+      const screenAspect = screenWidth / screenHeight;
+      
+      let drawWidth = screenWidth;
+      let drawHeight = screenHeight;
+      let drawX = screenX;
+      let drawY = screenY;
+      
+      if (screenshotAspect > screenAspect) {
+        // Screenshot is wider, fit to width
+        drawHeight = screenWidth / screenshotAspect;
+        drawY = screenY + (screenHeight - drawHeight) / 2;
+      } else {
+        // Screenshot is taller, fit to height
+        drawWidth = screenHeight * screenshotAspect;
+        drawX = screenX + (screenWidth - drawWidth) / 2;
+      }
+      
+      // Draw screenshot with proper scaling
+      ctx.drawImage(screenshotImage, drawX, drawY, drawWidth, drawHeight);
+      
+      ctx.restore(); // Restore clipping
+    }
     
     // Apply shadow if present
     if (iphone.shadow) {
@@ -379,7 +441,7 @@ export default function MockupCanvas({ layout, isLoading }: MockupCanvasProps) {
     if (layout && iphoneImage) {
       renderCanvas();
     }
-  }, [layout, iphoneImage]);
+  }, [layout, iphoneImage, screenshotImage]);
 
   const downloadImage = () => {
     const canvas = canvasRef.current;
