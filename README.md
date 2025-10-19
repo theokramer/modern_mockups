@@ -1,9 +1,12 @@
 # AI Mockup Generator
 
-A production-ready conversational AI-powered mockup generator for App Store screenshots. Create and refine stunning, pixel-perfect mockups through natural language using Claude AI and HTML Canvas.
+A **production-ready** conversational AI-powered mockup generator for App Store screenshots. Create and refine stunning, pixel-perfect mockups through natural language using Claude AI and HTML Canvas.
+
+> **🔒 Security:** Fully secured with rate limiting, input validation, security headers, and comprehensive production safeguards. See [SECURITY_IMPROVEMENTS.md](SECURITY_IMPROVEMENTS.md) for details.
 
 ## 🚀 Features
 
+### Core Features
 - **Conversational Interface**: Chat with AI to create and iteratively refine mockups
 - **Context-Aware**: AI remembers your design and applies incremental changes
 - **Advanced Styling**: Full control over fonts, weights, colors, shadows, opacity, rotation through natural language
@@ -14,6 +17,15 @@ A production-ready conversational AI-powered mockup generator for App Store scre
 - **Pixel-Perfect Rendering**: HTML Canvas API ensures crisp, high-quality mockups (1290x2796)
 - **Instant Download**: One-click PNG export ready for App Store submission
 - **Modern UI**: Clean, responsive interface built with Next.js 14 and Tailwind CSS
+
+### Security & Production Features 🔒
+- **Rate Limiting**: 10 requests/hour/IP (configurable)
+- **Input Validation**: Protection against injection attacks
+- **Security Headers**: Full suite (HSTS, CSP, X-Frame-Options, etc.)
+- **Request Size Limits**: Protection against DoS attacks
+- **Safe Error Handling**: No information leakage
+- **Environment Validation**: Startup checks for configuration
+- **Health Monitoring**: `/api/health` endpoint for uptime monitoring
 
 ## 🛠 Tech Stack
 
@@ -251,8 +263,13 @@ Generates or modifies a mockup layout using Claude AI.
 
 ## 🚀 Deployment
 
+**See [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md) for complete deployment guide.**
+
+### Quick Deploy to Vercel
+
 1. **Build the application**
    ```bash
+   npm install
    npm run build
    ```
 
@@ -261,8 +278,15 @@ Generates or modifies a mockup layout using Claude AI.
    npx vercel
    ```
 
-3. **Set environment variables** in your deployment platform:
-   - `ANTHROPIC_API_KEY`: Your Anthropic API key
+3. **Set environment variables** in Vercel dashboard:
+   - `ANTHROPIC_API_KEY`: Your Anthropic API key (required)
+
+### Security & Monitoring
+
+- **Before deploying:** Review [SECURITY_IMPROVEMENTS.md](SECURITY_IMPROVEMENTS.md)
+- **Rate limiting:** Configured for 10 requests/hour/IP
+- **Monitoring:** Use `/api/health` endpoint for uptime checks
+- **Cost alerts:** Set up billing alerts in Anthropic dashboard
 
 ## 💡 Pro Tips
 

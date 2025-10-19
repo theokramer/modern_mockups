@@ -1,95 +1,46 @@
 export interface Template {
   id: string;
   name: string;
-  category: 'minimal' | 'bold' | 'professional' | 'playful' | 'dark' | 'classic';
+  category: 'social' | 'productivity' | 'fitness' | 'finance' | 'shopping';
   description: string;
   prompt: string;
 }
 
 export const templates: Template[] = [
   {
-    id: 'minimal-clean',
-    name: 'Minimal Clean',
-    category: 'minimal',
-    description: 'Clean white background with centered headline',
-    prompt: 'Bold Inter headline "Focus" in black at top center, light gray caption "Stay productive" below, white background, large iPhone centered with subtle shadow'
+    id: 'social-warm',
+    name: 'Social Connect',
+    category: 'social',
+    description: 'Warm, inviting design perfect for social and messaging apps',
+    prompt: 'Large bold Poppins headline "Stay Connected" in white at top center with subtle drop shadow, subheading "Share moments with friends" in light gray below, warm gradient from #FF6B6B to #FF8E8E at 135 degrees, prominent iPhone centered covering 70% of screen with soft shadow (offsetY: 20, blur: 40, color: rgba(0,0,0,0.15)), heart emoji floating at top right with 60% opacity, circular decorations in coral (#FF6B6B) and peach (#FFB3BA) with various sizes and rotations, generous whitespace around all elements'
   },
   {
-    id: 'bold-gradient',
-    name: 'Bold Gradient',
-    category: 'bold',
-    description: 'Vibrant gradient with bold text and shapes',
-    prompt: 'Extra bold Poppins headline "Transform" in white at top with drop shadow, gradient from purple to pink, large iPhone centered, floating circles in light colors with opacity'
-  },
-  {
-    id: 'professional-blue',
-    name: 'Professional Blue',
-    category: 'professional',
-    description: 'Subtle blue gradient with elegant spacing',
-    prompt: 'Semibold Inter headline "Elevate Your Business" in navy at top center, light subheading "Professional tools for modern teams" in gray below, gradient from light blue to white, iPhone centered with shadow'
-  },
-  {
-    id: 'playful-colorful',
-    name: 'Playful & Colorful',
-    category: 'playful',
-    description: 'Fun colors with emojis and rotated elements',
-    prompt: 'Bold Poppins headline "Have Fun!" in purple at top, gradient from yellow to pink, iPhone tilted 5 degrees, star emojis and circles floating around with various rotations'
-  },
-  {
-    id: 'dark-modern',
-    name: 'Dark Modern',
-    category: 'dark',
-    description: 'Dark gradient with light text',
-    prompt: 'Bold Inter headline "Innovation" in white at top with subtle shadow, gradient from dark purple to black, iPhone centered large scale with strong shadow, thin lines as decorative elements'
-  },
-  {
-    id: 'app-store-classic',
-    name: 'App Store Classic',
-    category: 'classic',
-    description: 'Traditional App Store layout style',
-    prompt: 'Bold headline "Download Now" in dark blue at top center, regular subheading "Available on iOS" in gray, gradient from white to light blue, iPhone at bottom center with shadow'
+    id: 'productivity-clean',
+    name: 'Productivity Focus',
+    category: 'productivity',
+    description: 'Clean, focused design ideal for task and productivity apps',
+    prompt: 'Large semibold Inter headline "Work Smarter" in #1A1A1A at top center, subheading "Organize your day, achieve your goals" in #6B7280 below, clean gradient from #F8FAFC to #E2E8F0, prominent iPhone centered covering 65% of screen with professional shadow (offsetY: 15, blur: 30, color: rgba(0,0,0,0.1)), thin rectangular accent lines in #3B82F6 with 40% opacity positioned strategically, minimal decorative elements, maximum whitespace for premium feel'
   },
   {
     id: 'fitness-energy',
-    name: 'Fitness Energy',
-    category: 'bold',
-    description: 'Energetic design for fitness apps',
-    prompt: 'Uppercase bold Inter headline "GET FIT" in white with drop shadow, gradient from teal to green at 45 degrees, large iPhone centered, circular shapes in various sizes with green and blue colors'
-  },
-  {
-    id: 'meditation-calm',
-    name: 'Meditation Calm',
-    category: 'minimal',
-    description: 'Peaceful design with soft colors',
-    prompt: 'Light Playfair Display headline "Find Peace" in dark purple at top, italic caption "Meditation made simple" in light gray, radial gradient from white to lavender, iPhone centered, subtle circle shapes'
-  },
-  {
-    id: 'shopping-vibrant',
-    name: 'Shopping Vibrant',
-    category: 'playful',
-    description: 'Bright and inviting for e-commerce',
-    prompt: 'Bold Poppins headline "Shop Smart" in navy at top, subheading "Save up to 50%" in coral below, gradient from white to soft pink, iPhone at bottom right tilted, shopping emoji and rounded rectangles as decorations'
-  },
-  {
-    id: 'productivity-sharp',
-    name: 'Productivity Sharp',
-    category: 'professional',
-    description: 'Clean and focused for productivity apps',
-    prompt: 'Semibold Inter headline "Work Smarter" in black at top left, body text "Organize your day" in dark gray, light gray background, iPhone at bottom right, thin rectangular lines as accents'
-  },
-  {
-    id: 'social-friendly',
-    name: 'Social Friendly',
-    category: 'playful',
-    description: 'Warm and inviting for social apps',
-    prompt: 'Bold Poppins headline "Connect" in white with shadow, gradient from orange to pink, large iPhone centered, heart emoji and circles floating with various opacities and rotations'
+    name: 'Fitness Power',
+    category: 'fitness',
+    description: 'Energetic, motivating design for health and fitness apps',
+    prompt: 'Uppercase bold Inter headline "GET FIT" in white at top center with strong drop shadow (offsetX: 2, offsetY: 4, blur: 8, color: rgba(0,0,0,0.3)), subheading "Transform your body" in #F0FDF4 below, dynamic gradient from #10B981 to #059669 at 45 degrees, large iPhone centered covering 75% of screen with dramatic shadow (offsetY: 25, blur: 50, color: rgba(0,0,0,0.2)), circular energy bursts in #10B981 and #34D399 with varying sizes and 70% opacity, lightning bolt emoji for energy, bold composition with high contrast'
   },
   {
     id: 'finance-trust',
-    name: 'Finance Trust',
-    category: 'professional',
-    description: 'Professional and trustworthy',
-    prompt: 'Bold Inter headline "Secure Banking" in navy at top center, subheading "Your money, protected" in gray, gradient from white to light blue, iPhone centered with strong shadow, subtle rounded rectangles'
+    name: 'Finance Secure',
+    category: 'finance',
+    description: 'Professional, trustworthy design for banking and finance apps',
+    prompt: 'Large bold Inter headline "Bank Securely" in #1E3A8A at top center, subheading "Your money, protected 24/7" in #64748B below, professional gradient from #F1F5F9 to #E2E8F0, prominent iPhone centered covering 68% of screen with strong professional shadow (offsetY: 20, blur: 45, color: rgba(0,0,0,0.15)), shield emoji positioned at top left with 80% opacity, subtle rounded rectangles in #3B82F6 with 30% opacity as trust indicators, clean typography hierarchy, premium spacing throughout'
+  },
+  {
+    id: 'shopping-vibrant',
+    name: 'Shopping Delight',
+    category: 'shopping',
+    description: 'Vibrant, engaging design perfect for e-commerce and shopping apps',
+    prompt: 'Bold Poppins headline "Shop Smart" in #1F2937 at top center, subheading "Save up to 50% on everything" in #F59E0B below, vibrant gradient from #FEF3C7 to #FDE68A at 90 degrees, large iPhone at bottom right tilted 8 degrees covering 70% of screen with playful shadow (offsetX: 10, offsetY: 20, blur: 35, color: rgba(0,0,0,0.2)), shopping bag emoji and star emojis floating with various rotations and 60% opacity, colorful circular decorations in #F59E0B and #EC4899, energetic composition with dynamic elements'
   }
 ];
 

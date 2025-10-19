@@ -12,12 +12,6 @@ interface ConversationEntry {
   layout: MockupLayout;
 }
 
-const EXAMPLE_PROMPTS = [
-  "Bold Inter headline 'Focus Better' in navy at top center, subheading 'Your productivity companion' in gray below, gradient from light blue to white, large iPhone centered with shadow",
-  "Uppercase Poppins headline 'FITNESS TRACKER' in white with drop shadow, gradient from teal to green, large iPhone centered, circular decorations in various sizes",
-  "Playfair Display headline 'Meditation' in dark purple at top, italic caption 'Find your peace' below, radial gradient from white to lavender, iPhone centered with subtle shadow",
-  "Bold headline 'Shop Smart' in black at top, subheading 'Save up to 50%' in coral, white background, iPhone at bottom right tilted 5 degrees, rounded rectangle decorations"
-];
 
 export default function HomePage() {
   const [prompt, setPrompt] = useState('');
@@ -99,9 +93,6 @@ export default function HomePage() {
     setPrompt(templatePrompt);
   };
 
-  const handleExampleClick = (examplePrompt: string) => {
-    setPrompt(examplePrompt);
-  };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -200,25 +191,6 @@ export default function HomePage() {
                 </div>
               )}
 
-              {/* Example Prompts */}
-              {conversation.length === 0 && (
-                <div className="mt-6">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Quick examples:
-                  </label>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {EXAMPLE_PROMPTS.map((example, index) => (
-                      <button
-                        key={index}
-                        onClick={() => handleExampleClick(example)}
-                        className="text-left p-2 text-xs bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors border border-gray-200 hover:border-blue-300 text-gray-900"
-                      >
-                        {example}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Canvas Preview */}
@@ -244,6 +216,7 @@ export default function HomePage() {
                 <li>• Control weight: "bold", "light", "extra bold"</li>
                 <li>• Add effects: "with shadow", "50% opacity", "uppercase"</li>
                 <li>• Position elements: "at top", "centered", "bottom right"</li>
+                <li>• Phone size: "cover 80% of screen", "make phone bigger"</li>
                 <li>• Iterate: "Make it bolder", "Change to blue"</li>
               </ul>
             </div>
